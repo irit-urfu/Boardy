@@ -1,0 +1,93 @@
+{
+  "verified_at": "2026-12-23T14:34:34.193361+00:00",
+  "e2e": "15/15",
+  "unit": "PHP 3 passed; Python 3 passed",
+  "ci_local_seconds": 29,
+  "composer_audit": "0 advisories",
+  "python_audit": "0 vulnerabilities",
+  "secret_scan": "0 results",
+  "load_5rps": {
+    "requests": 600,
+    "errors": 0,
+    "p95_ms": 43.68
+  },
+  "load_100_users": [
+    {
+      "requests": 79629,
+      "errors": 0
+    },
+    {
+      "requests": 75380,
+      "errors": 0,
+      "node_cpu_percent": [
+        21,
+        25
+      ],
+      "node_memory_percent": [
+        8,
+        11
+      ]
+    }
+  ],
+  "bot_15rps": {
+    "normal_requests": 600,
+    "normal_errors": 0,
+    "normal_p95_ms": 36.57,
+    "bot_requests": 1800,
+    "bot_errors": 0
+  },
+  "rate_limits": [
+    "login 5→429/900s",
+    "registration 3→429/3600s",
+    "ads 10→429/3600s",
+    "comments 5→429/60s; other user 201"
+  ],
+  "failover": {
+    "write_users": 20,
+    "requests_after_delete": 442,
+    "errors": 1,
+    "error_percent": 0.22624434389140272,
+    "new_primary_seconds": 2.576,
+    "write_recovery_seconds": 0.514,
+    "session_before": 200,
+    "session_after": 200,
+    "logouts": 0
+  },
+  "alert_seconds": 110,
+  "restore": {
+    "rpo_seconds": 0,
+    "rto_seconds": 153,
+    "before_backup_restored": 1,
+    "after_backup_present": 0,
+    "e2e": "15/15"
+  },
+  "outbox": {
+    "events": 15,
+    "lost": 0,
+    "max_latency_ms": 537
+  },
+  "atomicity": {
+    "ad_rows_after_failure": 0,
+    "comment_rows_after_failure": 0
+  },
+  "relay_recovery": {
+    "status_while_down": "NEW",
+    "status_after_recovery": "PUBLISHED",
+    "processed_consumers": 2
+  },
+  "final_cluster": {
+    "mysql": "ONLINE 3/3",
+    "memory_request": "1Gi",
+    "memory_limit": "2Gi",
+    "relay_ready": 1
+  },
+  "monthly_availability": "not measured",
+  "coverage_limitations": [
+    "two public read routes",
+    "small educational dataset",
+    "one physical k3d host",
+    "test webhook",
+    "local backup",
+    "no exactly-once claim"
+  ]
+}

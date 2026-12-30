@@ -18,10 +18,12 @@
 | `services/php/` | Laravel-приложение и PHPUnit-тесты |
 | `services/api/` | FastAPI-приложение и unittest-тесты |
 | `infra/` | nginx, MySQL, наблюдаемость и конфигурация |
-| `lab/lab9/` | Kubernetes, deploy, E2E и учения отказов |
-| `lab/lab10/` | Проверка RabbitMQ |
-| `lab/lab11/` | HA MySQL, backup/restore, мониторинг, outbox |
-| `lab/lab12/` | Нагрузка, rate limits и результаты проверок |
+| `lab/lab0/` … `lab/lab8/` | Задания, методички и руководства начальных практик |
+| `lab/lab9/` | Kubernetes, deploy, E2E, учения отказов, задание и методичка |
+| `lab/lab10/` | RabbitMQ, проверка, задание и методичка |
+| `lab/lab11/` | HA MySQL, backup/restore, мониторинг, outbox, задание и методичка |
+| `lab/lab12/` | Нагрузка, rate limits, результаты проверок, задание и методичка |
+| `docs/adr/` | Записанные архитектурные решения |
 | `.github/workflows/lab12.yml` | Модульные тесты, аудит зависимостей и secret scan |
 
 ## Локальный запуск
