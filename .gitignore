@@ -30,7 +30,8 @@ __pycache__/
 /volumes/
 logs/
 *.log
-/lab/lab*/evidence/*.sql
+/stand/evidence/**/*.sql
+/lab/
 
 # ОС / редакторы
 .DS_Store
