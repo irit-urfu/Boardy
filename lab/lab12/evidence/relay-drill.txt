@@ -1,0 +1,10 @@
+deployment.apps/outbox-relay scaled
+pod/outbox-relay-7f5c68f9bb-szq65 condition met
+deployment.apps/outbox-relay scaled
+Waiting for deployment "outbox-relay" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "outbox-relay" rollout to finish: 0 of 1 updated replicas are available...
+deployment "outbox-relay" successfully rolled out
+event_id=9e40d25c-e097-4b14-ba7c-29a5c2f6ba76
+status_while_down=NEW
+status_after_recovery=PUBLISHED
+processed_consumers=2

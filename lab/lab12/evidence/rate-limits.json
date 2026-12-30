@@ -1,0 +1,63 @@
+{
+  "run": 1798017235768,
+  "base": "http://127.0.0.1:18090",
+  "passed": true,
+  "checks": [
+    {
+      "name": "login_5_then_429",
+      "ok": true,
+      "statuses": [
+        302,
+        302,
+        302,
+        302,
+        302,
+        429
+      ],
+      "retryAfter": "900"
+    },
+    {
+      "name": "registration_3_then_429",
+      "ok": true,
+      "statuses": [
+        302,
+        302,
+        302,
+        429
+      ],
+      "retryAfter": "3600"
+    },
+    {
+      "name": "ads_10_then_429",
+      "ok": true,
+      "statuses": [
+        302,
+        302,
+        302,
+        302,
+        302,
+        302,
+        302,
+        302,
+        302,
+        302,
+        429
+      ],
+      "retryAfter": "3600"
+    },
+    {
+      "name": "comments_shared_user_limit_and_isolation",
+      "ok": true,
+      "firstUserStatuses": [
+        201,
+        201,
+        201,
+        201,
+        201,
+        429
+      ],
+      "secondUserStatus": 201,
+      "retryAfter": "60"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: outbox-relay
+  namespace: boardy
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: outbox-relay
+  template:
+    metadata:
+      labels:
+        app: outbox-relay
+    spec:
+      containers:
+        - name: relay
+          image: boardy-api:v1
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "app.outbox"]
+          envFrom:
+            - configMapRef:
+                name: boardy-config
+            - secretRef:
+                name: boardy-auth
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi

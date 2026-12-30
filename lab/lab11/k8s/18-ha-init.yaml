@@ -1,0 +1,74 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: boardy-ha-init
+  namespace: boardy
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 240
+  template:
+    metadata:
+      labels:
+        app: migrate
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: init
+          image: mysql:8.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: boardy-ha-auth
+                  key: rootPassword
+            - name: BOARDY_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: boardy-auth
+                  key: DB_PASSWORD
+            - name: METRICS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: boardy-mysql-metrics
+                  key: password
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              set -euo pipefail
+              for attempt in $(seq 1 90); do
+                mysql -h boardy-ha -P 6446 -uroot -p"$ROOT_PASSWORD" -e 'SELECT 1' >/dev/null 2>&1 && break
+                [ "$attempt" = 90 ] && exit 1
+                sleep 2
+              done
+              mysql -h boardy-ha -P 6446 -uroot -p"$ROOT_PASSWORD" -e '
+                CREATE DATABASE IF NOT EXISTS boardy CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+                CREATE DATABASE IF NOT EXISTS boardy_api CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+                CREATE TABLE IF NOT EXISTS boardy_api.comments (
+                  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                  ad_id BIGINT UNSIGNED NOT NULL,
+                  author_id BIGINT UNSIGNED NOT NULL,
+                  author_name VARCHAR(255) NOT NULL,
+                  body TEXT NOT NULL,
+                  created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+                  updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                  edited_at TIMESTAMP NULL,
+                  INDEX comments_ad_id_id_index (ad_id, id),
+                  INDEX comments_author_id_index (author_id)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+                CREATE TABLE IF NOT EXISTS boardy_api.outbox_events (
+                  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                  event_id VARCHAR(64) NOT NULL UNIQUE,
+                  event_type VARCHAR(64) NOT NULL,
+                  payload JSON NOT NULL,
+                  status VARCHAR(16) NOT NULL DEFAULT "NEW",
+                  attempts INT NOT NULL DEFAULT 0,
+                  created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+                  published_at TIMESTAMP NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+                CREATE USER IF NOT EXISTS boardy@"%" IDENTIFIED WITH mysql_native_password BY '"$BOARDY_PASSWORD"';
+                GRANT ALL PRIVILEGES ON boardy.* TO boardy@"%";
+                GRANT ALL PRIVILEGES ON boardy_api.* TO boardy@"%";
+                CREATE USER IF NOT EXISTS exporter@"%" IDENTIFIED WITH mysql_native_password BY '"$METRICS_PASSWORD"' WITH MAX_USER_CONNECTIONS 3;
+                GRANT PROCESS, REPLICATION CLIENT, SELECT ON *.* TO exporter@"%";
+              '

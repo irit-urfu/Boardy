@@ -1,0 +1,39 @@
+# PHP / Laravel
+/services/php/vendor/
+/services/php/node_modules/
+/services/php/.env
+/services/php/.phpunit.result.cache
+/services/php/storage/*.key
+/services/php/storage/logs/*.log
+/services/php/storage/framework/cache/*
+/services/php/storage/framework/sessions/*
+/services/php/storage/framework/views/*
+/services/php/bootstrap/cache/*.php
+
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+/services/api/.venv/
+/services/api/.env
+
+# Секреты и локальная конфигурация
+*.env
+.env
+/infra/keys/
+*.pem
+*.key
+/docker-compose.override.yml
+/docker-compose.no-cache.yml
+
+# Данные, дампы и журналы
+/data/
+/volumes/
+logs/
+*.log
+/lab/lab*/evidence/*.sql
+
+# ОС / редакторы
+.DS_Store
+.idea/
+.vscode/
+*.swp

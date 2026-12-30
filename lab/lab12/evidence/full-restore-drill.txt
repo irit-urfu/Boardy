@@ -1,0 +1,39 @@
+job.batch/boardy-mysql-backup-drill-1798036234 created
+job.batch/boardy-mysql-backup-drill-1798036234 condition met
+cronjob.batch/boardy-mysql-backup patched
+innodbcluster.mysql.oracle.com "boardy-ha" deleted from boardy namespace
+persistentvolumeclaim "datadir-boardy-ha-0" deleted from boardy namespace
+persistentvolumeclaim "datadir-boardy-ha-1" deleted from boardy namespace
+persistentvolumeclaim "datadir-boardy-ha-2" deleted from boardy namespace
+job.batch "boardy-mysql-restore" deleted from boardy namespace
+innodbcluster.mysql.oracle.com/boardy-ha created
+job.batch/boardy-mysql-restore created
+job.batch/boardy-mysql-restore condition met
+OK JWT: два токена получены
+OK 401: 401
+OK 422: 422
+OK CREATE: 201, id=362
+OK 403: PUT=403, DELETE=403
+OK CACHE miss→hit: miss→hit
+OK UPDATE: 200
+OK CACHE fresh miss after UPDATE: miss, body=E2E initial
+OK DELETE: 200
+OK CACHE fresh miss after DELETE: miss, count=15, deleted_present=false
+WS client-1: {"type": "new_comment", "comment": {"id": 362, "body": "E2E initial", "ad_id": 1, "author_id": 211, "edited_at": "2026-12-23 14:33:12", "created_at": "2026-12-23 14:33:12", "updated_at": "2026-12-23 14:33:12", "author_name": "E2E One"}, "event_id": "854de2a5-4c58-428c-9862-cb6f925402ee"}
+WS client-2: {"type": "new_comment", "comment": {"id": 362, "body": "E2E initial", "ad_id": 1, "author_id": 211, "edited_at": "2026-12-23 14:33:12", "created_at": "2026-12-23 14:33:12", "updated_at": "2026-12-23 14:33:12", "author_name": "E2E One"}, "event_id": "854de2a5-4c58-428c-9862-cb6f925402ee"}
+OK WS create both: оба клиента получили new_comment
+WS client-2: {"type": "update_comment", "comment": {"id": 362, "body": "E2E updated", "ad_id": 1, "author_id": 211, "edited_at": "2026-12-23 14:33:12", "created_at": "2026-12-23 14:33:12", "updated_at": "2026-12-23 14:33:12", "author_name": "E2E One"}, "event_id": "94a012fd-3fa2-4741-af7d-6e509e6de895"}
+WS client-1: {"type": "update_comment", "comment": {"id": 362, "body": "E2E updated", "ad_id": 1, "author_id": 211, "edited_at": "2026-12-23 14:33:12", "created_at": "2026-12-23 14:33:12", "updated_at": "2026-12-23 14:33:12", "author_name": "E2E One"}, "event_id": "94a012fd-3fa2-4741-af7d-6e509e6de895"}
+OK WS update both: оба клиента получили update_comment
+WS client-2: {"type": "delete_comment", "ad_id": 1, "event_id": "3b0db85e-0aa6-4a4d-af0a-08e823553ff7", "comment_id": 362}
+WS client-1: {"type": "delete_comment", "ad_id": 1, "event_id": "3b0db85e-0aa6-4a4d-af0a-08e823553ff7", "comment_id": 362}
+OK WS delete both: оба клиента получили delete_comment
+OK FEED CACHE miss→hit: miss→hit; title=true
+OK FEED CACHE fresh miss after CREATE: miss; title=true
+REPORT [{"name":"JWT","ok":true,"detail":"два токена получены"},{"name":"401","ok":true,"detail":"401"},{"name":"422","ok":true,"detail":"422"},{"name":"CREATE","ok":true,"detail":"201, id=362"},{"name":"403","ok":true,"detail":"PUT=403, DELETE=403"},{"name":"CACHE miss→hit","ok":true,"detail":"miss→hit"},{"name":"UPDATE","ok":true,"detail":"200"},{"name":"CACHE fresh miss after UPDATE","ok":true,"detail":"miss, body=E2E initial"},{"name":"DELETE","ok":true,"detail":"200"},{"name":"CACHE fresh miss after DELETE","ok":true,"detail":"miss, count=15, deleted_present=false"},{"name":"WS create both","ok":true,"detail":"оба клиента получили new_comment"},{"name":"WS update both","ok":true,"detail":"оба клиента получили update_comment"},{"name":"WS delete both","ok":true,"detail":"оба клиента получили delete_comment"},{"name":"FEED CACHE miss→hit","ok":true,"detail":"miss→hit; title=true"},{"name":"FEED CACHE fresh miss after CREATE","ok":true,"detail":"miss; title=true"}]
+backup_completion=2026-12-23T14:30:41Z
+rpo_seconds=0
+rto_seconds=153
+before_backup_restored=1
+after_backup_present=0
+e2e=15/15

@@ -1,0 +1,546 @@
+2026-12-23T06:46:53Z
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 2%/50%    2         4         2          22s
+php    Deployment/php   cpu: 13%/50%   2         4         2          22s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-92h85                2m           44Mi            
+api-7765549798-mjgw2                2m           46Mi            
+boardy-ha-0                         44m          980Mi           
+boardy-ha-1                         13m          952Mi           
+boardy-ha-2                         13m          914Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   17m          38Mi            
+boardy-ha-router-7fcdc8964d-x46jk   16m          40Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   2m           15Mi            
+mysql-exporter-1-784dddc984-r48r9   2m           14Mi            
+mysql-exporter-2-6544969746-47zhg   2m           20Mi            
+nginx-5ffd6dccf6-6ks9v              1m           21Mi            
+nginx-5ffd6dccf6-npdjb              1m           20Mi            
+outbox-relay-745fc59d74-mvxwd       5m           36Mi            
+php-598b7f8cc9-7lzhf                12m          87Mi            
+php-598b7f8cc9-rt6gc                13m          89Mi            
+rabbitmq-57c7b987c5-fjcz6           874m         198Mi           
+redis-5cfccc48c9-zd6zr              11m          15Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    942m         3%       2104Mi          6%          
+k3d-boardy-lab9-server-0   162m         0%       3113Mi          9%          
+2026-12-23T06:46:59Z
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 2%/50%    2         4         2          28s
+php    Deployment/php   cpu: 13%/50%   2         4         2          28s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-92h85                2m           44Mi            
+api-7765549798-mjgw2                2m           46Mi            
+boardy-ha-0                         44m          980Mi           
+boardy-ha-1                         13m          952Mi           
+boardy-ha-2                         13m          914Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   17m          38Mi            
+boardy-ha-router-7fcdc8964d-x46jk   16m          40Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   2m           15Mi            
+mysql-exporter-1-784dddc984-r48r9   2m           14Mi            
+mysql-exporter-2-6544969746-47zhg   2m           20Mi            
+nginx-5ffd6dccf6-6ks9v              1m           21Mi            
+nginx-5ffd6dccf6-npdjb              1m           20Mi            
+outbox-relay-745fc59d74-mvxwd       5m           36Mi            
+php-598b7f8cc9-7lzhf                12m          87Mi            
+php-598b7f8cc9-rt6gc                13m          89Mi            
+rabbitmq-57c7b987c5-fjcz6           874m         198Mi           
+redis-5cfccc48c9-zd6zr              11m          15Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    942m         3%       2104Mi          6%          
+k3d-boardy-lab9-server-0   162m         0%       3113Mi          9%          
+2026-12-23T06:47:06Z
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 2%/50%    2         4         2          35s
+php    Deployment/php   cpu: 12%/50%   2         4         2          35s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-92h85                377m         51Mi            
+api-7765549798-mjgw2                488m         53Mi            
+boardy-ha-0                         537m         996Mi           
+boardy-ha-1                         169m         961Mi           
+boardy-ha-2                         627m         932Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   85m          40Mi            
+boardy-ha-router-7fcdc8964d-x46jk   95m          42Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   2m           16Mi            
+mysql-exporter-1-784dddc984-r48r9   2m           13Mi            
+mysql-exporter-2-6544969746-47zhg   1m           20Mi            
+nginx-5ffd6dccf6-6ks9v              85m          23Mi            
+nginx-5ffd6dccf6-npdjb              53m          23Mi            
+outbox-relay-745fc59d74-mvxwd       5m           36Mi            
+php-598b7f8cc9-7lzhf                870m         96Mi            
+php-598b7f8cc9-rt6gc                272m         98Mi            
+rabbitmq-57c7b987c5-fjcz6           836m         281Mi           
+redis-5cfccc48c9-zd6zr              62m          16Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    1685m        7%       2125Mi          6%          
+k3d-boardy-lab9-server-0   3119m        12%      3153Mi          9%          
+2026-12-23T06:47:12Z
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 2%/50%    2         4         2          42s
+php    Deployment/php   cpu: 12%/50%   2         4         2          42s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-92h85                377m         51Mi            
+api-7765549798-mjgw2                488m         53Mi            
+boardy-ha-0                         537m         996Mi           
+boardy-ha-1                         169m         961Mi           
+boardy-ha-2                         627m         932Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   85m          40Mi            
+boardy-ha-router-7fcdc8964d-x46jk   95m          42Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   2m           16Mi            
+mysql-exporter-1-784dddc984-r48r9   2m           13Mi            
+mysql-exporter-2-6544969746-47zhg   1m           20Mi            
+nginx-5ffd6dccf6-6ks9v              85m          23Mi            
+nginx-5ffd6dccf6-npdjb              53m          23Mi            
+outbox-relay-745fc59d74-mvxwd       5m           36Mi            
+php-598b7f8cc9-7lzhf                870m         96Mi            
+php-598b7f8cc9-rt6gc                272m         98Mi            
+rabbitmq-57c7b987c5-fjcz6           836m         281Mi           
+redis-5cfccc48c9-zd6zr              62m          16Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    1685m        7%       2125Mi          6%          
+k3d-boardy-lab9-server-0   3119m        12%      3153Mi          9%          
+2026-12-23T06:47:19Z
+NAME   REFERENCE        TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 432%/50%   2         4         2          48s
+php    Deployment/php   cpu: 571%/50%   2         4         2          48s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-92h85                984m         53Mi            
+api-7765549798-mjgw2                1042m        54Mi            
+boardy-ha-0                         961m         1020Mi          
+boardy-ha-1                         828m         979Mi           
+boardy-ha-2                         889m         948Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   716m         43Mi            
+boardy-ha-router-7fcdc8964d-x46jk   706m         44Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   1m           16Mi            
+mysql-exporter-1-784dddc984-r48r9   3m           13Mi            
+mysql-exporter-2-6544969746-47zhg   3m           20Mi            
+nginx-5ffd6dccf6-6ks9v              154m         23Mi            
+nginx-5ffd6dccf6-npdjb              162m         23Mi            
+outbox-relay-745fc59d74-mvxwd       7m           36Mi            
+php-598b7f8cc9-7lzhf                1551m        96Mi            
+php-598b7f8cc9-rt6gc                1571m        99Mi            
+rabbitmq-57c7b987c5-fjcz6           836m         281Mi           
+redis-5cfccc48c9-zd6zr              103m         15Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    5826m        24%      2155Mi          6%          
+k3d-boardy-lab9-server-0   5462m        22%      3240Mi          10%         
+2026-12-23T06:47:25Z
+NAME   REFERENCE        TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 432%/50%   2         4         2          55s
+php    Deployment/php   cpu: 571%/50%   2         4         2          55s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-92h85                984m         53Mi            
+api-7765549798-mjgw2                1042m        54Mi            
+boardy-ha-0                         961m         1020Mi          
+boardy-ha-1                         828m         979Mi           
+boardy-ha-2                         889m         948Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   716m         43Mi            
+boardy-ha-router-7fcdc8964d-x46jk   706m         44Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   1m           16Mi            
+mysql-exporter-1-784dddc984-r48r9   3m           13Mi            
+mysql-exporter-2-6544969746-47zhg   3m           20Mi            
+nginx-5ffd6dccf6-6ks9v              154m         23Mi            
+nginx-5ffd6dccf6-npdjb              162m         23Mi            
+outbox-relay-745fc59d74-mvxwd       7m           36Mi            
+php-598b7f8cc9-7lzhf                1551m        96Mi            
+php-598b7f8cc9-rt6gc                1571m        99Mi            
+rabbitmq-57c7b987c5-fjcz6           836m         281Mi           
+redis-5cfccc48c9-zd6zr              103m         15Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    5826m        24%      2155Mi          6%          
+k3d-boardy-lab9-server-0   5462m        22%      3240Mi          10%         
+2026-12-23T06:47:32Z
+NAME   REFERENCE        TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 1013%/50%   2         4         4          61s
+php    Deployment/php   cpu: 1561%/50%   2         4         4          61s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-92h85                984m         53Mi            
+api-7765549798-mjgw2                1042m        54Mi            
+boardy-ha-0                         961m         1020Mi          
+boardy-ha-1                         828m         979Mi           
+boardy-ha-2                         889m         948Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   716m         43Mi            
+boardy-ha-router-7fcdc8964d-x46jk   706m         44Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   1m           16Mi            
+mysql-exporter-1-784dddc984-r48r9   3m           13Mi            
+mysql-exporter-2-6544969746-47zhg   3m           20Mi            
+nginx-5ffd6dccf6-6ks9v              154m         23Mi            
+nginx-5ffd6dccf6-npdjb              162m         23Mi            
+outbox-relay-745fc59d74-mvxwd       7m           36Mi            
+php-598b7f8cc9-7lzhf                1551m        96Mi            
+php-598b7f8cc9-rt6gc                1571m        99Mi            
+rabbitmq-57c7b987c5-fjcz6           836m         281Mi           
+redis-5cfccc48c9-zd6zr              103m         15Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    5826m        24%      2155Mi          6%          
+k3d-boardy-lab9-server-0   5462m        22%      3240Mi          10%         
+2026-12-23T06:47:38Z
+NAME   REFERENCE        TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 1013%/50%   2         4         4          68s
+php    Deployment/php   cpu: 1561%/50%   2         4         4          68s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-5drmw                514m         53Mi            
+api-7765549798-92h85                902m         53Mi            
+api-7765549798-lnkpj                476m         51Mi            
+api-7765549798-mjgw2                988m         55Mi            
+boardy-ha-0                         876m         1038Mi          
+boardy-ha-1                         881m         999Mi           
+boardy-ha-2                         983m         964Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   718m         44Mi            
+boardy-ha-router-7fcdc8964d-x46jk   682m         45Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   2m           16Mi            
+mysql-exporter-1-784dddc984-r48r9   3m           14Mi            
+mysql-exporter-2-6544969746-47zhg   3m           21Mi            
+nginx-5ffd6dccf6-6ks9v              174m         23Mi            
+nginx-5ffd6dccf6-npdjb              152m         24Mi            
+outbox-relay-745fc59d74-mvxwd       7m           36Mi            
+php-598b7f8cc9-7lzhf                1371m        95Mi            
+php-598b7f8cc9-kqdwq                623m         51Mi            
+php-598b7f8cc9-ncjbr                547m         50Mi            
+php-598b7f8cc9-rt6gc                1390m        101Mi           
+rabbitmq-57c7b987c5-fjcz6           613m         287Mi           
+redis-5cfccc48c9-zd6zr              96m          17Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    5839m        24%      2246Mi          7%          
+k3d-boardy-lab9-server-0   5952m        24%      3365Mi          10%         
+2026-12-23T06:47:45Z
+NAME   REFERENCE        TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 1013%/50%   2         4         4          75s
+php    Deployment/php   cpu: 1561%/50%   2         4         4          75s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-5drmw                514m         53Mi            
+api-7765549798-92h85                902m         53Mi            
+api-7765549798-lnkpj                476m         51Mi            
+api-7765549798-mjgw2                988m         55Mi            
+boardy-ha-0                         876m         1038Mi          
+boardy-ha-1                         881m         999Mi           
+boardy-ha-2                         983m         964Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   718m         44Mi            
+boardy-ha-router-7fcdc8964d-x46jk   682m         45Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   2m           16Mi            
+mysql-exporter-1-784dddc984-r48r9   3m           14Mi            
+mysql-exporter-2-6544969746-47zhg   3m           21Mi            
+nginx-5ffd6dccf6-6ks9v              174m         23Mi            
+nginx-5ffd6dccf6-npdjb              152m         24Mi            
+outbox-relay-745fc59d74-mvxwd       7m           36Mi            
+php-598b7f8cc9-7lzhf                1371m        95Mi            
+php-598b7f8cc9-kqdwq                623m         51Mi            
+php-598b7f8cc9-ncjbr                547m         50Mi            
+php-598b7f8cc9-rt6gc                1390m        101Mi           
+rabbitmq-57c7b987c5-fjcz6           613m         287Mi           
+redis-5cfccc48c9-zd6zr              96m          17Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    5839m        24%      2246Mi          7%          
+k3d-boardy-lab9-server-0   5952m        24%      3365Mi          10%         
+2026-12-23T06:47:52Z
+NAME   REFERENCE        TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 945%/50%    2         4         4          82s
+php    Deployment/php   cpu: 1380%/50%   2         4         4          82s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-5drmw                688m         53Mi            
+api-7765549798-92h85                683m         53Mi            
+api-7765549798-lnkpj                661m         53Mi            
+api-7765549798-mjgw2                689m         54Mi            
+boardy-ha-0                         898m         1043Mi          
+boardy-ha-1                         1117m        1010Mi          
+boardy-ha-2                         1186m        978Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   866m         44Mi            
+boardy-ha-router-7fcdc8964d-x46jk   836m         46Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   4m           15Mi            
+mysql-exporter-1-784dddc984-r48r9   3m           14Mi            
+mysql-exporter-2-6544969746-47zhg   2m           21Mi            
+nginx-5ffd6dccf6-6ks9v              205m         25Mi            
+nginx-5ffd6dccf6-npdjb              211m         26Mi            
+outbox-relay-745fc59d74-mvxwd       7m           36Mi            
+php-598b7f8cc9-7lzhf                857m         96Mi            
+php-598b7f8cc9-kqdwq                884m         51Mi            
+php-598b7f8cc9-ncjbr                554m         51Mi            
+php-598b7f8cc9-rt6gc                841m         100Mi           
+rabbitmq-57c7b987c5-fjcz6           523m         281Mi           
+redis-5cfccc48c9-zd6zr              96m          17Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    6687m        27%      2317Mi          7%          
+k3d-boardy-lab9-server-0   6440m        26%      3389Mi          10%         
+2026-12-23T06:47:59Z
+NAME   REFERENCE        TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 945%/50%    2         4         4          89s
+php    Deployment/php   cpu: 1380%/50%   2         4         4          89s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-5drmw                688m         53Mi            
+api-7765549798-92h85                683m         53Mi            
+api-7765549798-lnkpj                661m         53Mi            
+api-7765549798-mjgw2                689m         54Mi            
+boardy-ha-0                         898m         1043Mi          
+boardy-ha-1                         1117m        1010Mi          
+boardy-ha-2                         1186m        978Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   866m         44Mi            
+boardy-ha-router-7fcdc8964d-x46jk   836m         46Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   4m           15Mi            
+mysql-exporter-1-784dddc984-r48r9   3m           14Mi            
+mysql-exporter-2-6544969746-47zhg   2m           21Mi            
+nginx-5ffd6dccf6-6ks9v              205m         25Mi            
+nginx-5ffd6dccf6-npdjb              211m         26Mi            
+outbox-relay-745fc59d74-mvxwd       7m           36Mi            
+php-598b7f8cc9-7lzhf                857m         96Mi            
+php-598b7f8cc9-kqdwq                884m         51Mi            
+php-598b7f8cc9-ncjbr                554m         51Mi            
+php-598b7f8cc9-rt6gc                841m         100Mi           
+rabbitmq-57c7b987c5-fjcz6           523m         281Mi           
+redis-5cfccc48c9-zd6zr              96m          17Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    6687m        27%      2317Mi          7%          
+k3d-boardy-lab9-server-0   6440m        26%      3389Mi          10%         
+2026-12-23T06:48:06Z
+NAME   REFERENCE        TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 680%/50%   2         4         4          96s
+php    Deployment/php   cpu: 860%/50%   2         4         4          96s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-5drmw                657m         53Mi            
+api-7765549798-92h85                664m         53Mi            
+api-7765549798-lnkpj                634m         53Mi            
+api-7765549798-mjgw2                664m         55Mi            
+boardy-ha-1                         1119m        1020Mi          
+boardy-ha-2                         1035m        1013Mi          
+boardy-ha-router-7fcdc8964d-7fw9c   863m         43Mi            
+boardy-ha-router-7fcdc8964d-x46jk   845m         46Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   3m           16Mi            
+mysql-exporter-1-784dddc984-r48r9   3m           14Mi            
+mysql-exporter-2-6544969746-47zhg   3m           20Mi            
+nginx-5ffd6dccf6-6ks9v              197m         26Mi            
+nginx-5ffd6dccf6-npdjb              209m         25Mi            
+outbox-relay-745fc59d74-mvxwd       7m           36Mi            
+php-598b7f8cc9-7lzhf                866m         93Mi            
+php-598b7f8cc9-kqdwq                861m         53Mi            
+php-598b7f8cc9-ncjbr                840m         55Mi            
+php-598b7f8cc9-rt6gc                874m         100Mi           
+rabbitmq-57c7b987c5-fjcz6           589m         258Mi           
+redis-5cfccc48c9-zd6zr              92m          15Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    6400m        26%      2346Mi          7%          
+k3d-boardy-lab9-server-0   6466m        26%      3402Mi          10%         
+2026-12-23T06:48:12Z
+NAME   REFERENCE        TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 680%/50%   2         4         4          102s
+php    Deployment/php   cpu: 860%/50%   2         4         4          102s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-5drmw                657m         53Mi            
+api-7765549798-92h85                664m         53Mi            
+api-7765549798-lnkpj                634m         53Mi            
+api-7765549798-mjgw2                664m         55Mi            
+boardy-ha-1                         1119m        1020Mi          
+boardy-ha-2                         1035m        1013Mi          
+boardy-ha-router-7fcdc8964d-7fw9c   863m         43Mi            
+boardy-ha-router-7fcdc8964d-x46jk   845m         46Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   3m           16Mi            
+mysql-exporter-1-784dddc984-r48r9   3m           14Mi            
+mysql-exporter-2-6544969746-47zhg   3m           20Mi            
+nginx-5ffd6dccf6-6ks9v              197m         26Mi            
+nginx-5ffd6dccf6-npdjb              209m         25Mi            
+outbox-relay-745fc59d74-mvxwd       7m           36Mi            
+php-598b7f8cc9-7lzhf                866m         93Mi            
+php-598b7f8cc9-kqdwq                861m         53Mi            
+php-598b7f8cc9-ncjbr                840m         55Mi            
+php-598b7f8cc9-rt6gc                874m         100Mi           
+rabbitmq-57c7b987c5-fjcz6           589m         258Mi           
+redis-5cfccc48c9-zd6zr              92m          15Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    6400m        26%      2346Mi          7%          
+k3d-boardy-lab9-server-0   6466m        26%      3402Mi          10%         
+2026-12-23T06:48:19Z
+NAME   REFERENCE        TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 654%/50%   2         4         4          109s
+php    Deployment/php   cpu: 860%/50%   2         4         4          109s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-5drmw                382m         53Mi            
+api-7765549798-92h85                278m         52Mi            
+api-7765549798-lnkpj                276m         54Mi            
+api-7765549798-mjgw2                499m         54Mi            
+boardy-ha-0                         215m         607Mi           
+boardy-ha-1                         295m         1052Mi          
+boardy-ha-2                         369m         1068Mi          
+boardy-ha-router-7fcdc8964d-7fw9c   365m         42Mi            
+boardy-ha-router-7fcdc8964d-x46jk   319m         48Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   3m           15Mi            
+mysql-exporter-1-784dddc984-r48r9   2m           13Mi            
+mysql-exporter-2-6544969746-47zhg   3m           21Mi            
+nginx-5ffd6dccf6-6ks9v              151m         26Mi            
+nginx-5ffd6dccf6-npdjb              142m         25Mi            
+outbox-relay-745fc59d74-mvxwd       5m           36Mi            
+php-598b7f8cc9-7lzhf                954m         97Mi            
+php-598b7f8cc9-kqdwq                846m         56Mi            
+php-598b7f8cc9-ncjbr                1015m        56Mi            
+php-598b7f8cc9-rt6gc                874m         100Mi           
+rabbitmq-57c7b987c5-fjcz6           751m         203Mi           
+redis-5cfccc48c9-zd6zr              17m          15Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    5502m        22%      2402Mi          7%          
+k3d-boardy-lab9-server-0   4696m        19%      3044Mi          9%          
+2026-12-23T06:48:26Z
+NAME   REFERENCE        TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 654%/50%   2         4         4          116s
+php    Deployment/php   cpu: 860%/50%   2         4         4          116s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-5drmw                382m         53Mi            
+api-7765549798-92h85                278m         52Mi            
+api-7765549798-lnkpj                276m         54Mi            
+api-7765549798-mjgw2                499m         54Mi            
+boardy-ha-0                         215m         607Mi           
+boardy-ha-1                         295m         1052Mi          
+boardy-ha-2                         369m         1068Mi          
+boardy-ha-router-7fcdc8964d-7fw9c   365m         42Mi            
+boardy-ha-router-7fcdc8964d-x46jk   319m         48Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   3m           15Mi            
+mysql-exporter-1-784dddc984-r48r9   2m           13Mi            
+mysql-exporter-2-6544969746-47zhg   3m           21Mi            
+nginx-5ffd6dccf6-6ks9v              151m         26Mi            
+nginx-5ffd6dccf6-npdjb              142m         25Mi            
+outbox-relay-745fc59d74-mvxwd       5m           36Mi            
+php-598b7f8cc9-7lzhf                954m         97Mi            
+php-598b7f8cc9-kqdwq                846m         56Mi            
+php-598b7f8cc9-ncjbr                1015m        56Mi            
+php-598b7f8cc9-rt6gc                874m         100Mi           
+rabbitmq-57c7b987c5-fjcz6           751m         203Mi           
+redis-5cfccc48c9-zd6zr              17m          15Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    5502m        22%      2402Mi          7%          
+k3d-boardy-lab9-server-0   4696m        19%      3044Mi          9%          
+2026-12-23T06:48:34Z
+NAME   REFERENCE        TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 358%/50%   2         4         4          2m4s
+php    Deployment/php   cpu: 922%/50%   2         4         4          2m4s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-5drmw                468m         57Mi            
+api-7765549798-92h85                633m         54Mi            
+api-7765549798-lnkpj                513m         59Mi            
+api-7765549798-mjgw2                440m         55Mi            
+boardy-ha-0                         215m         607Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   530m         43Mi            
+boardy-ha-router-7fcdc8964d-x46jk   418m         44Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   1m           15Mi            
+mysql-exporter-1-784dddc984-r48r9   2m           12Mi            
+mysql-exporter-2-6544969746-47zhg   2m           20Mi            
+nginx-5ffd6dccf6-6ks9v              256m         26Mi            
+nginx-5ffd6dccf6-npdjb              206m         24Mi            
+outbox-relay-745fc59d74-mvxwd       5m           36Mi            
+php-598b7f8cc9-7lzhf                1462m        96Mi            
+php-598b7f8cc9-kqdwq                1267m        56Mi            
+php-598b7f8cc9-ncjbr                1394m        53Mi            
+php-598b7f8cc9-rt6gc                1182m        99Mi            
+rabbitmq-57c7b987c5-fjcz6           721m         285Mi           
+redis-5cfccc48c9-zd6zr              17m          15Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    7616m        31%      1447Mi          4%          
+k3d-boardy-lab9-server-0   5362m        22%      3073Mi          9%          
+2026-12-23T06:48:42Z
+NAME   REFERENCE        TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 358%/50%   2         4         4          2m11s
+php    Deployment/php   cpu: 922%/50%   2         4         4          2m11s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-5drmw                468m         57Mi            
+api-7765549798-92h85                633m         54Mi            
+api-7765549798-lnkpj                513m         59Mi            
+api-7765549798-mjgw2                440m         55Mi            
+boardy-ha-0                         215m         607Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   530m         43Mi            
+boardy-ha-router-7fcdc8964d-x46jk   418m         44Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   1m           15Mi            
+mysql-exporter-1-784dddc984-r48r9   2m           12Mi            
+mysql-exporter-2-6544969746-47zhg   2m           20Mi            
+nginx-5ffd6dccf6-6ks9v              256m         26Mi            
+nginx-5ffd6dccf6-npdjb              206m         24Mi            
+outbox-relay-745fc59d74-mvxwd       5m           36Mi            
+php-598b7f8cc9-7lzhf                1462m        96Mi            
+php-598b7f8cc9-kqdwq                1267m        56Mi            
+php-598b7f8cc9-ncjbr                1394m        53Mi            
+php-598b7f8cc9-rt6gc                1182m        99Mi            
+rabbitmq-57c7b987c5-fjcz6           721m         285Mi           
+redis-5cfccc48c9-zd6zr              17m          15Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    7616m        31%      1447Mi          4%          
+k3d-boardy-lab9-server-0   5362m        22%      3073Mi          9%          
+2026-12-23T06:48:49Z
+NAME   REFERENCE        TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 513%/50%    2         4         4          2m19s
+php    Deployment/php   cpu: 1326%/50%   2         4         4          2m19s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-5drmw                647m         62Mi            
+api-7765549798-92h85                545m         59Mi            
+api-7765549798-lnkpj                513m         59Mi            
+api-7765549798-mjgw2                611m         59Mi            
+boardy-ha-0                         62m          623Mi           
+boardy-ha-1                         345m         530Mi           
+boardy-ha-2                         125m         526Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   97m          41Mi            
+boardy-ha-router-7fcdc8964d-x46jk   39m          43Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   7m           16Mi            
+mysql-exporter-1-784dddc984-r48r9   3m           13Mi            
+mysql-exporter-2-6544969746-47zhg   9m           21Mi            
+nginx-5ffd6dccf6-6ks9v              210m         26Mi            
+nginx-5ffd6dccf6-npdjb              178m         26Mi            
+outbox-relay-745fc59d74-mvxwd       2m           36Mi            
+php-598b7f8cc9-7lzhf                1085m        97Mi            
+php-598b7f8cc9-kqdwq                905m         55Mi            
+php-598b7f8cc9-ncjbr                897m         50Mi            
+php-598b7f8cc9-rt6gc                1075m        97Mi            
+rabbitmq-57c7b987c5-fjcz6           721m         285Mi           
+redis-5cfccc48c9-zd6zr              45m          15Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    6196m        25%      1893Mi          5%          
+k3d-boardy-lab9-server-0   5363m        22%      2435Mi          7%          
+2026-12-23T06:48:56Z
+NAME   REFERENCE        TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 513%/50%    2         4         4          2m25s
+php    Deployment/php   cpu: 1326%/50%   2         4         4          2m25s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-5drmw                647m         62Mi            
+api-7765549798-92h85                545m         59Mi            
+api-7765549798-lnkpj                513m         59Mi            
+api-7765549798-mjgw2                611m         59Mi            
+boardy-ha-0                         62m          623Mi           
+boardy-ha-1                         345m         530Mi           
+boardy-ha-2                         125m         526Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   97m          41Mi            
+boardy-ha-router-7fcdc8964d-x46jk   39m          43Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   7m           16Mi            
+mysql-exporter-1-784dddc984-r48r9   3m           13Mi            
+mysql-exporter-2-6544969746-47zhg   9m           21Mi            
+nginx-5ffd6dccf6-6ks9v              210m         26Mi            
+nginx-5ffd6dccf6-npdjb              178m         26Mi            
+outbox-relay-745fc59d74-mvxwd       2m           36Mi            
+php-598b7f8cc9-7lzhf                1085m        97Mi            
+php-598b7f8cc9-kqdwq                905m         55Mi            
+php-598b7f8cc9-ncjbr                897m         50Mi            
+php-598b7f8cc9-rt6gc                1075m        97Mi            
+rabbitmq-57c7b987c5-fjcz6           721m         285Mi           
+redis-5cfccc48c9-zd6zr              45m          15Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    6196m        25%      1893Mi          5%          
+k3d-boardy-lab9-server-0   5363m        22%      2435Mi          7%          
+2026-12-23T06:49:02Z
+NAME   REFERENCE        TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 579%/50%   2         4         4          2m31s
+php    Deployment/php   cpu: 990%/50%   2         4         4          2m31s
+NAME                                CPU(cores)   MEMORY(bytes)   
+api-7765549798-5drmw                647m         62Mi            
+api-7765549798-92h85                545m         59Mi            
+api-7765549798-lnkpj                513m         59Mi            
+api-7765549798-mjgw2                611m         59Mi            
+boardy-ha-0                         62m          623Mi           
+boardy-ha-1                         345m         530Mi           
+boardy-ha-2                         125m         526Mi           
+boardy-ha-router-7fcdc8964d-7fw9c   97m          41Mi            
+boardy-ha-router-7fcdc8964d-x46jk   39m          43Mi            
+mysql-exporter-0-6dd6c6b74b-9xzfx   7m           16Mi            
+mysql-exporter-1-784dddc984-r48r9   3m           13Mi            
+mysql-exporter-2-6544969746-47zhg   9m           21Mi            
+nginx-5ffd6dccf6-6ks9v              210m         26Mi            
+nginx-5ffd6dccf6-npdjb              178m         26Mi            
+outbox-relay-745fc59d74-mvxwd       2m           36Mi            
+php-598b7f8cc9-7lzhf                1085m        97Mi            
+php-598b7f8cc9-kqdwq                905m         55Mi            
+php-598b7f8cc9-ncjbr                897m         50Mi            
+php-598b7f8cc9-rt6gc                1075m        97Mi            
+rabbitmq-57c7b987c5-fjcz6           721m         285Mi           
+redis-5cfccc48c9-zd6zr              45m          15Mi            
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+k3d-boardy-lab9-agent-0    6196m        25%      1893Mi          5%          
+k3d-boardy-lab9-server-0   5363m        22%      2435Mi          7%          

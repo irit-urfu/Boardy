@@ -1,0 +1,5 @@
+event_id=1dfd04d8-50d2-458b-8366-157aceee9161
+status_while_down=NEW
+status_after_recovery=PUBLISHED
+processed_consumers=2
+recovery_seconds=3

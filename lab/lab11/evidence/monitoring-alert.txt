@@ -1,0 +1,4 @@
+alert=BoardyMySQLMemberDown
+notification_seconds=110
+limit_seconds=300
+cluster_online_instances=3

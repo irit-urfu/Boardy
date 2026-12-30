@@ -1,0 +1,61 @@
+context=k3d-boardy-lab9
+base=http://127.0.0.1:18090
+deploy_seconds=50
+Client Version: v1.35.5
+Kustomize Version: v5.7.1
+Server Version: v1.35.5+k3s1
+NAME                       STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION                      CONTAINER-RUNTIME
+k3d-boardy-lab9-agent-0    Ready    <none>          19d   v1.35.5+k3s1   172.23.0.3    <none>        K3s v1.35.5+k3s1   6.18.33.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+k3d-boardy-lab9-server-0   Ready    control-plane   19d   v1.35.5+k3s1   172.23.0.2    <none>        K3s v1.35.5+k3s1   6.18.33.1-microsoft-standard-WSL2   containerd://2.2.3-k3s1
+{"lastProbeTime":"2026-12-23T13:52:57Z","onlineInstances":3,"status":"ONLINE"}
+NAME                                 READY   STATUS      RESTARTS       AGE     IP            NODE                       NOMINATED NODE   READINESS GATES
+api-594c96fd7c-tdbnl                 1/1     Running     0              34s     10.42.0.122   k3d-boardy-lab9-server-0   <none>           <none>
+api-594c96fd7c-zcl2q                 1/1     Running     0              41s     10.42.1.211   k3d-boardy-lab9-agent-0    <none>           <none>
+boardy-api-outbox-migrate-wpq7j      0/1     Completed   0              7d6h    10.42.1.146   k3d-boardy-lab9-agent-0    <none>           <none>
+boardy-ha-0                          2/2     Running     0              5h29m   10.42.0.89    k3d-boardy-lab9-server-0   <none>           2/2
+boardy-ha-1                          2/2     Running     0              5h32m   10.42.0.88    k3d-boardy-lab9-server-0   <none>           2/2
+boardy-ha-2                          2/2     Running     0              22m     10.42.1.203   k3d-boardy-lab9-agent-0    <none>           2/2
+boardy-ha-init-8fmtc                 0/1     Completed   0              7d6h    10.42.1.150   k3d-boardy-lab9-agent-0    <none>           <none>
+boardy-ha-router-75449cc768-m6d2n    1/1     Running     0              7h17m   10.42.0.63    k3d-boardy-lab9-server-0   <none>           <none>
+boardy-ha-router-75449cc768-qb5wf    1/1     Running     0              7h17m   10.42.1.162   k3d-boardy-lab9-agent-0    <none>           <none>
+boardy-migrate-v1-xx9lg              0/1     Completed   0              19d     10.42.0.28    k3d-boardy-lab9-server-0   <none>           <none>
+boardy-mysql-backup-29958090-9tz92   0/1     Error       0              6d8h    10.42.0.237   k3d-boardy-lab9-server-0   <none>           <none>
+boardy-mysql-backup-29958090-dp8wn   0/1     Error       0              6d8h    10.42.0.236   k3d-boardy-lab9-server-0   <none>           <none>
+boardy-mysql-backup-29958090-sqr7k   0/1     Error       0              6d8h    10.42.0.235   k3d-boardy-lab9-server-0   <none>           <none>
+boardy-mysql-backup-29964210-kkfmg   0/1     Error       0              2d2h    10.42.0.161   k3d-boardy-lab9-server-0   <none>           <none>
+boardy-mysql-backup-29964210-mk2j8   0/1     Error       0              2d2h    10.42.0.159   k3d-boardy-lab9-server-0   <none>           <none>
+boardy-mysql-backup-29964210-vpfzr   0/1     Error       0              2d2h    10.42.0.160   k3d-boardy-lab9-server-0   <none>           <none>
+boardy-mysql-backup-29967240-7h6xr   0/1     Completed   0              14m     10.42.0.115   k3d-boardy-lab9-server-0   <none>           <none>
+boardy-mysql-restore-p5kb2           0/1     Completed   0              7d6h    10.42.0.141   k3d-boardy-lab9-server-0   <none>           <none>
+boardy-outbox-migrate-82qwc          0/1     Completed   0              8d      10.42.1.102   k3d-boardy-lab9-agent-0    <none>           <none>
+mysql-exporter-0-6dd6c6b74b-9xzfx    1/1     Running     0              7d6h    10.42.1.132   k3d-boardy-lab9-agent-0    <none>           <none>
+mysql-exporter-1-784dddc984-r48r9    1/1     Running     0              7d6h    10.42.1.133   k3d-boardy-lab9-agent-0    <none>           <none>
+mysql-exporter-2-6544969746-47zhg    1/1     Running     0              7d6h    10.42.0.130   k3d-boardy-lab9-server-0   <none>           <none>
+nginx-79c5b54bf7-r7mzl               1/1     Running     0              41s     10.42.1.210   k3d-boardy-lab9-agent-0    <none>           <none>
+nginx-79c5b54bf7-x87nb               1/1     Running     0              33s     10.42.0.123   k3d-boardy-lab9-server-0   <none>           <none>
+outbox-relay-7bf6c8cd97-6wrbx        1/1     Running     0              12s     10.42.1.213   k3d-boardy-lab9-agent-0    <none>           <none>
+php-54f485c44d-dt747                 1/1     Running     0              35s     10.42.0.120   k3d-boardy-lab9-server-0   <none>           <none>
+php-54f485c44d-ppc58                 1/1     Running     0              41s     10.42.1.212   k3d-boardy-lab9-agent-0    <none>           <none>
+rabbitmq-57c7b987c5-fjcz6            1/1     Running     3              8d      10.42.1.116   k3d-boardy-lab9-agent-0    <none>           <none>
+redis-5cfccc48c9-zd6zr               1/1     Running     2 (2d2h ago)   7d6h    10.42.1.151   k3d-boardy-lab9-agent-0    <none>           <none>
+NAME                           TYPE           CLUSTER-IP      EXTERNAL-IP             PORT(S)                                                           AGE
+service/api                    ClusterIP      10.43.183.60    <none>                  8000/TCP                                                          19d
+service/boardy-ha              ClusterIP      10.43.50.152    <none>                  3306/TCP,33060/TCP,6446/TCP,6448/TCP,6447/TCP,6449/TCP,8443/TCP   7d6h
+service/boardy-ha-instances    ClusterIP      None            <none>                  3306/TCP,33060/TCP,33061/TCP                                      7d6h
+service/boardy-mysql-metrics   ClusterIP      10.43.194.103   <none>                  9104/TCP                                                          7d6h
+service/mysql                  ClusterIP      10.43.109.147   <none>                  3306/TCP                                                          19d
+service/mysql-replica          ClusterIP      10.43.227.74    <none>                  3306/TCP                                                          8d
+service/nginx                  LoadBalancer   10.43.140.229   172.23.0.2,172.23.0.3   80:31153/TCP                                                      19d
+service/php                    ClusterIP      10.43.233.27    <none>                  9000/TCP                                                          19d
+service/rabbitmq               ClusterIP      10.43.186.108   <none>                  5672/TCP,15672/TCP                                                14d
+service/redis                  ClusterIP      10.43.74.40     <none>                  6379/TCP                                                          19d
+
+NAME                                         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/boardy-mysql-backups   Bound    pvc-0b4dcdaf-d936-4fb6-b8d7-fd810c0b942c   2Gi        RWO            local-path     <unset>                 7d6h
+persistentvolumeclaim/datadir-boardy-ha-0    Bound    pvc-d5809a88-ae19-44ba-8b7e-3985ba690bec   1Gi        RWO            local-path     <unset>                 7d6h
+persistentvolumeclaim/datadir-boardy-ha-1    Bound    pvc-efde3adb-2200-4fd8-918b-e837923b1713   1Gi        RWO            local-path     <unset>                 7d6h
+persistentvolumeclaim/datadir-boardy-ha-2    Bound    pvc-1ece2bc1-ae58-46eb-942e-eb19b70f0c91   1Gi        RWO            local-path     <unset>                 7d6h
+persistentvolumeclaim/mysql-data             Bound    pvc-39332886-53b6-4e91-9c7c-6e986ba3eff2   1Gi        RWO            local-path     <unset>                 19d
+persistentvolumeclaim/mysql-replica-data     Bound    pvc-0a5586e7-8e14-4dc2-8075-e7a0f9907a5b   1Gi        RWO            local-path     <unset>                 8d
+persistentvolumeclaim/rabbitmq-data          Bound    pvc-31df137a-4edc-417a-b513-61aeae6c97e7   1Gi        RWO            local-path     <unset>                 14d
+v1

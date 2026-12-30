@@ -1,0 +1,29 @@
+namespace/monitoring unchanged
+serviceaccount/boardy-prometheus unchanged
+clusterrole.rbac.authorization.k8s.io/boardy-prometheus-read unchanged
+clusterrolebinding.rbac.authorization.k8s.io/boardy-prometheus-read unchanged
+configmap/boardy-prometheus-config unchanged
+persistentvolumeclaim/boardy-prometheus-data unchanged
+deployment.apps/boardy-prometheus unchanged
+service/boardy-prometheus unchanged
+configmap/boardy-alertmanager-config unchanged
+deployment.apps/boardy-alertmanager unchanged
+service/boardy-alertmanager unchanged
+deployment.apps/boardy-alert-sink unchanged
+service/boardy-alert-sink unchanged
+deployment.apps/boardy-pushgateway unchanged
+service/boardy-pushgateway unchanged
+deployment.apps/boardy-alert-sink restarted
+Waiting for deployment "boardy-alert-sink" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "boardy-alert-sink" rollout to finish: 1 old replicas are pending termination...
+deployment "boardy-alert-sink" successfully rolled out
+deployment.apps/mysql-operator scaled
+deployment "mysql-operator" successfully rolled out
+statefulset.apps/boardy-ha scaled
+Waiting for deployment "mysql-operator" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql-operator" successfully rolled out
+pod/boardy-ha-2 condition met
+alert=BoardyMySQLMemberDown
+notification_seconds=110
+limit_seconds=300
+cluster_online_instances=3

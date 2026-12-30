@@ -1,0 +1,355 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: boardy-prometheus
+  namespace: monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: boardy-prometheus-read
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "endpoints"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: boardy-prometheus-read
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: boardy-prometheus-read
+subjects:
+  - kind: ServiceAccount
+    name: boardy-prometheus
+    namespace: monitoring
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: boardy-prometheus-config
+  namespace: monitoring
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+      evaluation_interval: 15s
+    rule_files:
+      - /etc/prometheus/rules/boardy.rules.yml
+    alerting:
+      alertmanagers:
+        - static_configs:
+            - targets: [boardy-alertmanager:9093]
+    scrape_configs:
+      - job_name: boardy-mysql
+        kubernetes_sd_configs:
+          - role: endpoints
+            namespaces:
+              names: [boardy]
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_service_name]
+            regex: boardy-mysql-metrics
+            action: keep
+          - source_labels: [__meta_kubernetes_pod_label_member]
+            target_label: member
+      - job_name: boardy-pushgateway
+        static_configs:
+          - targets: [boardy-pushgateway:9091]
+  boardy.rules.yml: |
+    groups:
+      - name: boardy-mysql
+        rules:
+          - alert: BoardyMySQLMemberDown
+            expr: mysql_up{job="boardy-mysql"} == 0
+            for: 30s
+            labels:
+              severity: critical
+            annotations:
+              summary: "MySQL member {{ $labels.member }} is unavailable"
+          - alert: BoardyMySQLExporterDown
+            expr: up{job="boardy-mysql"} == 0
+            for: 30s
+            labels:
+              severity: critical
+            annotations:
+              summary: "MySQL exporter {{ $labels.member }} cannot be scraped"
+          - alert: BoardyMySQLNoPrimary
+            expr: sum(mysql_perf_schema_replication_group_member_info{member_role="PRIMARY",member_state="ONLINE"}) == 0
+            for: 30s
+            labels:
+              severity: critical
+            annotations:
+              summary: "MySQL group has no ONLINE PRIMARY"
+          - alert: BoardyMySQLMemberNotOnline
+            expr: mysql_perf_schema_replication_group_member_info{member_state!="ONLINE"} == 1
+            for: 30s
+            labels:
+              severity: critical
+            annotations:
+              summary: "MySQL member {{ $labels.member_host }} is {{ $labels.member_state }}"
+          - alert: BoardyMySQLBackupStale
+            expr: time() - boardy_mysql_last_successful_backup_timestamp_seconds > 900
+            for: 60s
+            labels:
+              severity: critical
+            annotations:
+              summary: "Last successful MySQL backup is older than 15 minutes"
+          - alert: BoardyMySQLBackupMissing
+            expr: absent(boardy_mysql_last_successful_backup_timestamp_seconds)
+            for: 60s
+            labels:
+              severity: critical
+            annotations:
+              summary: "No successful MySQL backup metric"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: boardy-prometheus-data
+  namespace: monitoring
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boardy-prometheus
+  namespace: monitoring
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: boardy-prometheus
+  template:
+    metadata:
+      labels:
+        app: boardy-prometheus
+    spec:
+      serviceAccountName: boardy-prometheus
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v2.53.0
+          imagePullPolicy: IfNotPresent
+          args:
+            - --config.file=/etc/prometheus/prometheus.yml
+            - --storage.tsdb.path=/prometheus
+            - --storage.tsdb.retention.time=7d
+          ports:
+            - containerPort: 9090
+          volumeMounts:
+            - name: config
+              mountPath: /etc/prometheus/prometheus.yml
+              subPath: prometheus.yml
+            - name: config
+              mountPath: /etc/prometheus/rules/boardy.rules.yml
+              subPath: boardy.rules.yml
+            - name: data
+              mountPath: /prometheus
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 768Mi
+      volumes:
+        - name: config
+          configMap:
+            name: boardy-prometheus-config
+        - name: data
+          persistentVolumeClaim:
+            claimName: boardy-prometheus-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boardy-prometheus
+  namespace: monitoring
+spec:
+  selector:
+    app: boardy-prometheus
+  ports:
+    - port: 9090
+      targetPort: 9090
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: boardy-alertmanager-config
+  namespace: monitoring
+data:
+  alertmanager.yml: |
+    route:
+      receiver: boardy-test-sink
+      group_wait: 5s
+      group_interval: 30s
+      repeat_interval: 1h
+    receivers:
+      - name: boardy-test-sink
+        webhook_configs:
+          - url: http://boardy-alert-sink:8080/
+            send_resolved: true
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boardy-alertmanager
+  namespace: monitoring
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: boardy-alertmanager
+  template:
+    metadata:
+      labels:
+        app: boardy-alertmanager
+    spec:
+      containers:
+        - name: alertmanager
+          image: prom/alertmanager:v0.27.0
+          imagePullPolicy: IfNotPresent
+          args:
+            - --config.file=/etc/alertmanager/alertmanager.yml
+            - --storage.path=/alertmanager
+          ports:
+            - containerPort: 9093
+          volumeMounts:
+            - name: config
+              mountPath: /etc/alertmanager/alertmanager.yml
+              subPath: alertmanager.yml
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+      volumes:
+        - name: config
+          configMap:
+            name: boardy-alertmanager-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boardy-alertmanager
+  namespace: monitoring
+spec:
+  selector:
+    app: boardy-alertmanager
+  ports:
+    - port: 9093
+      targetPort: 9093
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boardy-alert-sink
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: boardy-alert-sink
+  template:
+    metadata:
+      labels:
+        app: boardy-alert-sink
+    spec:
+      containers:
+        - name: sink
+          image: python:3.12-slim
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-c"]
+          args:
+            - |
+              import json
+              import time
+              from http.server import BaseHTTPRequestHandler, HTTPServer
+              class Handler(BaseHTTPRequestHandler):
+                  def do_GET(self):
+                      self.send_response(200)
+                      self.end_headers()
+                  def do_POST(self):
+                      body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+                      print("ALERT_RECEIVED", time.time(), json.dumps(json.loads(body), ensure_ascii=False), flush=True)
+                      self.send_response(200)
+                      self.end_headers()
+                  def log_message(self, *args):
+                      pass
+              HTTPServer(("0.0.0.0", 8080), Handler).serve_forever()
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boardy-alert-sink
+  namespace: monitoring
+spec:
+  selector:
+    app: boardy-alert-sink
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boardy-pushgateway
+  namespace: monitoring
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: boardy-pushgateway
+  template:
+    metadata:
+      labels:
+        app: boardy-pushgateway
+    spec:
+      containers:
+        - name: pushgateway
+          image: prom/pushgateway:v1.9.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9091
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boardy-pushgateway
+  namespace: monitoring
+spec:
+  selector:
+    app: boardy-pushgateway
+  ports:
+    - port: 9091
+      targetPort: 9091

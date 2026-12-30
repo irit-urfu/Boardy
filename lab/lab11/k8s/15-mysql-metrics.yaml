@@ -1,0 +1,144 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-exporter-0
+  namespace: boardy
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: boardy-mysql-exporter
+      member: "0"
+  template:
+    metadata:
+      labels:
+        app: boardy-mysql-exporter
+        member: "0"
+    spec:
+      containers:
+        - name: exporter
+          image: prom/mysqld-exporter:v0.15.1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MYSQLD_EXPORTER_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: boardy-mysql-metrics
+                  key: password
+          args:
+            - --mysqld.address=boardy-ha-0.boardy-ha-instances.boardy.svc.cluster.local:3306
+            - --mysqld.username=exporter
+            - --tls.insecure-skip-verify
+            - --collect.perf_schema.replication_group_members
+            - --collect.perf_schema.replication_group_member_stats
+          ports:
+            - containerPort: 9104
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-exporter-1
+  namespace: boardy
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: boardy-mysql-exporter
+      member: "1"
+  template:
+    metadata:
+      labels:
+        app: boardy-mysql-exporter
+        member: "1"
+    spec:
+      containers:
+        - name: exporter
+          image: prom/mysqld-exporter:v0.15.1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MYSQLD_EXPORTER_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: boardy-mysql-metrics
+                  key: password
+          args:
+            - --mysqld.address=boardy-ha-1.boardy-ha-instances.boardy.svc.cluster.local:3306
+            - --mysqld.username=exporter
+            - --tls.insecure-skip-verify
+            - --collect.perf_schema.replication_group_members
+            - --collect.perf_schema.replication_group_member_stats
+          ports:
+            - containerPort: 9104
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-exporter-2
+  namespace: boardy
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: boardy-mysql-exporter
+      member: "2"
+  template:
+    metadata:
+      labels:
+        app: boardy-mysql-exporter
+        member: "2"
+    spec:
+      containers:
+        - name: exporter
+          image: prom/mysqld-exporter:v0.15.1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MYSQLD_EXPORTER_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: boardy-mysql-metrics
+                  key: password
+          args:
+            - --mysqld.address=boardy-ha-2.boardy-ha-instances.boardy.svc.cluster.local:3306
+            - --mysqld.username=exporter
+            - --tls.insecure-skip-verify
+            - --collect.perf_schema.replication_group_members
+            - --collect.perf_schema.replication_group_member_stats
+          ports:
+            - containerPort: 9104
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boardy-mysql-metrics
+  namespace: boardy
+spec:
+  selector:
+    app: boardy-mysql-exporter
+  ports:
+    - name: metrics
+      port: 9104
+      targetPort: 9104

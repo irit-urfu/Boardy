@@ -1,0 +1,6 @@
+backup_completion=2026-12-23T14:30:41Z
+rpo_seconds=0
+rto_seconds=153
+before_backup_restored=1
+after_backup_present=0
+e2e=15/15

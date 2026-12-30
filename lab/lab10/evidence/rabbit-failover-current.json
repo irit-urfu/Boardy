@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "name": "duplicate",
+      "ok": true,
+      "detail": [
+        "api-857ff49dcc-k8v5h",
+        "api-857ff49dcc-tz2jl"
+      ]
+    },
+    {
+      "name": "consumer-down-queue",
+      "ok": true,
+      "detail": {
+        "boardy.api.events.api-857ff49dcc-k8v5h": {
+          "messages": 1,
+          "consumers": 0
+        },
+        "boardy.api.events.api-857ff49dcc-tz2jl": {
+          "messages": 1,
+          "consumers": 0
+        }
+      }
+    },
+    {
+      "name": "broker-restart-persistent",
+      "ok": true,
+      "detail": {
+        "boardy.api.events.api-857ff49dcc-cpphh": {
+          "messages": 1,
+          "consumers": 0
+        },
+        "boardy.api.events.api-857ff49dcc-qzjnk": {
+          "messages": 1,
+          "consumers": 0
+        }
+      }
+    },
+    {
+      "name": "dlq-after-retries",
+      "ok": true,
+      "detail": {
+        "boardy.api.dlq.api-857ff49dcc-56d99": {
+          "messages": 1,
+          "consumers": 0
+        },
+        "boardy.api.dlq.api-857ff49dcc-g2fpn": {
+          "messages": 1,
+          "consumers": 0
+        }
+      }
+    }
+  ],
+  "passed": true
+}

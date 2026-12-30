@@ -1,0 +1,32 @@
+{
+  "startedAt": "2026-12-23T08:56:15.644Z",
+  "durationSeconds": 120,
+  "configuredConcurrency": 100,
+  "maxActive": 100,
+  "requests": 75380,
+  "errors": 0,
+  "errorRatePercent": 0,
+  "byPath": {
+    "/": {
+      "requests": 18920,
+      "errors": 0,
+      "statuses": {
+        "200": 18920
+      },
+      "p50": 269.0666199999978,
+      "p95": 706.6582519999993,
+      "max": 4451.306271000001
+    },
+    "/api/feed": {
+      "requests": 56460,
+      "errors": 0,
+      "statuses": {
+        "200": 56460
+      },
+      "p50": 81.2274610000004,
+      "p95": 206.7998120000011,
+      "max": 3327.129335999998
+    }
+  },
+  "failedSamples": []
+}

@@ -1,0 +1,82 @@
+NAME                                      REFERENCE        TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api   Deployment/api   cpu: 579%/50%   2         4         4          2m32s
+horizontalpodautoscaler.autoscaling/php   Deployment/php   cpu: 990%/50%   2         4         4          2m32s
+
+NAME                               READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                        SELECTOR
+deployment.apps/api                4/4     4            4           19d     api          boardy-api:v1                                                 app=api
+deployment.apps/boardy-ha-router   2/2     2            2           6d23h   router       container-registry.oracle.com/mysql/community-router:8.0.45   app.kubernetes.io/component=router,app.kubernetes.io/created-by=mysql-operator,app.kubernetes.io/instance=mysql-innodbcluster-boardy-ha-router,app.kubernetes.io/managed-by=mysql-operator,app.kubernetes.io/name=mysql-router,component=mysqlrouter,mysql.oracle.com/cluster=boardy-ha,tier=mysql
+deployment.apps/mysql              0/0     0            0           19d     mysql        mysql:8.0                                                     app=mysql
+deployment.apps/mysql-exporter-0   1/1     1            1           6d23h   exporter     prom/mysqld-exporter:v0.15.1                                  app=boardy-mysql-exporter,member=0
+deployment.apps/mysql-exporter-1   1/1     1            1           6d23h   exporter     prom/mysqld-exporter:v0.15.1                                  app=boardy-mysql-exporter,member=1
+deployment.apps/mysql-exporter-2   1/1     1            1           6d23h   exporter     prom/mysqld-exporter:v0.15.1                                  app=boardy-mysql-exporter,member=2
+deployment.apps/mysql-replica      0/0     0            0           8d      mysql        mysql:8.0                                                     app=mysql-replica
+deployment.apps/nginx              2/2     2            2           19d     nginx        boardy-nginx:v1                                               app=nginx
+deployment.apps/outbox-relay       1/1     1            1           7d23h   relay        boardy-api:v1                                                 app=outbox-relay
+deployment.apps/php                4/4     4            4           19d     php          boardy-php:v1                                                 app=php
+deployment.apps/rabbitmq           1/1     1            1           13d     rabbitmq     rabbitmq:4-management                                         app=rabbitmq
+deployment.apps/redis              1/1     1            1           19d     redis        redis:7-alpine                                                app=redis
+
+NAME                                          DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                                                        SELECTOR
+replicaset.apps/api-57bd949f49                0         0         0       6d23h   api          boardy-api:v1                                                 app=api,pod-template-hash=57bd949f49
+replicaset.apps/api-6778969b84                0         0         0       6d22h   api          boardy-api:v1                                                 app=api,pod-template-hash=6778969b84
+replicaset.apps/api-6865f665b4                0         0         0       6d22h   api          boardy-api:v1                                                 app=api,pod-template-hash=6865f665b4
+replicaset.apps/api-7765549798                4         4         4       6d22h   api          boardy-api:v1                                                 app=api,pod-template-hash=7765549798
+replicaset.apps/boardy-ha-router-7fcdc8964d   2         2         2       6d23h   router       container-registry.oracle.com/mysql/community-router:8.0.45   app.kubernetes.io/component=router,app.kubernetes.io/created-by=mysql-operator,app.kubernetes.io/instance=mysql-innodbcluster-boardy-ha-router,app.kubernetes.io/managed-by=mysql-operator,app.kubernetes.io/name=mysql-router,component=mysqlrouter,mysql.oracle.com/cluster=boardy-ha,pod-template-hash=7fcdc8964d,tier=mysql
+replicaset.apps/mysql-5f798665f7              0         0         0       19d     mysql        mysql:8.0                                                     app=mysql,pod-template-hash=5f798665f7
+replicaset.apps/mysql-5f7fff76c8              0         0         0       8d      mysql        mysql:8.0                                                     app=mysql,pod-template-hash=5f7fff76c8
+replicaset.apps/mysql-exporter-0-6dd6c6b74b   1         1         1       6d23h   exporter     prom/mysqld-exporter:v0.15.1                                  app=boardy-mysql-exporter,member=0,pod-template-hash=6dd6c6b74b
+replicaset.apps/mysql-exporter-1-784dddc984   1         1         1       6d23h   exporter     prom/mysqld-exporter:v0.15.1                                  app=boardy-mysql-exporter,member=1,pod-template-hash=784dddc984
+replicaset.apps/mysql-exporter-2-6544969746   1         1         1       6d23h   exporter     prom/mysqld-exporter:v0.15.1                                  app=boardy-mysql-exporter,member=2,pod-template-hash=6544969746
+replicaset.apps/mysql-replica-6f966dd978      0         0         0       8d      mysql        mysql:8.0                                                     app=mysql-replica,pod-template-hash=6f966dd978
+replicaset.apps/nginx-55bd78c6c4              0         0         0       13d     nginx        boardy-nginx:v1                                               app=nginx,pod-template-hash=55bd78c6c4
+replicaset.apps/nginx-57dcb8575f              0         0         0       7d23h   nginx        boardy-nginx:v1                                               app=nginx,pod-template-hash=57dcb8575f
+replicaset.apps/nginx-5ffd6dccf6              2         2         2       6d22h   nginx        boardy-nginx:v1                                               app=nginx,pod-template-hash=5ffd6dccf6
+replicaset.apps/nginx-86cc9df9bc              0         0         0       7d23h   nginx        boardy-nginx:v1                                               app=nginx,pod-template-hash=86cc9df9bc
+replicaset.apps/outbox-relay-54d6ffc7b5       0         0         0       6d23h   relay        boardy-api:v1                                                 app=outbox-relay,pod-template-hash=54d6ffc7b5
+replicaset.apps/outbox-relay-57b57b99d4       0         0         0       6d22h   relay        boardy-api:v1                                                 app=outbox-relay,pod-template-hash=57b57b99d4
+replicaset.apps/outbox-relay-745fc59d74       1         1         1       6d22h   relay        boardy-api:v1                                                 app=outbox-relay,pod-template-hash=745fc59d74
+replicaset.apps/outbox-relay-777cb5855b       0         0         0       6d22h   relay        boardy-api:v1                                                 app=outbox-relay,pod-template-hash=777cb5855b
+replicaset.apps/php-586cd57c6b                0         0         0       7d23h   php          boardy-php:v1                                                 app=php,pod-template-hash=586cd57c6b
+replicaset.apps/php-598b7f8cc9                4         4         4       6d22h   php          boardy-php:v1                                                 app=php,pod-template-hash=598b7f8cc9
+replicaset.apps/php-768c84ddcb                0         0         0       6d23h   php          boardy-php:v1                                                 app=php,pod-template-hash=768c84ddcb
+replicaset.apps/php-7cfcdf9746                0         0         0       7d23h   php          boardy-php:v1                                                 app=php,pod-template-hash=7cfcdf9746
+replicaset.apps/rabbitmq-57c7b987c5           1         1         1       13d     rabbitmq     rabbitmq:4-management                                         app=rabbitmq,pod-template-hash=57c7b987c5
+replicaset.apps/rabbitmq-584698d54            0         0         0       13d     rabbitmq     rabbitmq:4-management                                         app=rabbitmq,pod-template-hash=584698d54
+replicaset.apps/rabbitmq-77754c4945           0         0         0       13d     rabbitmq     rabbitmq:4-management                                         app=rabbitmq,pod-template-hash=77754c4945
+replicaset.apps/redis-5cfccc48c9              1         1         1       6d22h   redis        redis:7-alpine                                                app=redis,pod-template-hash=5cfccc48c9
+replicaset.apps/redis-785fc889f               0         0         0       19d     redis        redis:7-alpine                                                app=redis,pod-template-hash=785fc889f
+
+NAME                                     READY   STATUS      RESTARTS      AGE     IP            NODE                       NOMINATED NODE   READINESS GATES
+pod/api-7765549798-5drmw                 1/1     Running     0             106s    10.42.0.61    k3d-boardy-lab9-server-0   <none>           <none>
+pod/api-7765549798-92h85                 1/1     Running     0             6d22h   10.42.0.150   k3d-boardy-lab9-server-0   <none>           <none>
+pod/api-7765549798-lnkpj                 1/1     Running     0             106s    10.42.1.160   k3d-boardy-lab9-agent-0    <none>           <none>
+pod/api-7765549798-mjgw2                 1/1     Running     0             6d22h   10.42.1.158   k3d-boardy-lab9-agent-0    <none>           <none>
+pod/boardy-api-outbox-migrate-wpq7j      0/1     Completed   0             6d22h   10.42.1.146   k3d-boardy-lab9-agent-0    <none>           <none>
+pod/boardy-ha-0                          2/2     Running     8 (62s ago)   6d23h   10.42.0.139   k3d-boardy-lab9-server-0   <none>           2/2
+pod/boardy-ha-1                          2/2     Running     8 (30s ago)   6d23h   10.42.0.138   k3d-boardy-lab9-server-0   <none>           2/2
+pod/boardy-ha-2                          2/2     Running     9 (39s ago)   6d22h   10.42.1.145   k3d-boardy-lab9-agent-0    <none>           2/2
+pod/boardy-ha-init-8fmtc                 0/1     Completed   0             6d22h   10.42.1.150   k3d-boardy-lab9-agent-0    <none>           <none>
+pod/boardy-ha-router-7fcdc8964d-7fw9c    1/1     Running     8 (23h ago)   6d23h   10.42.1.139   k3d-boardy-lab9-agent-0    <none>           <none>
+pod/boardy-ha-router-7fcdc8964d-x46jk    1/1     Running     9 (23h ago)   6d23h   10.42.0.140   k3d-boardy-lab9-server-0   <none>           <none>
+pod/boardy-migrate-v1-xx9lg              0/1     Completed   0             19d     10.42.0.28    k3d-boardy-lab9-server-0   <none>           <none>
+pod/boardy-mysql-backup-29958090-9tz92   0/1     Error       0             6d1h    10.42.0.237   k3d-boardy-lab9-server-0   <none>           <none>
+pod/boardy-mysql-backup-29958090-dp8wn   0/1     Error       0             6d1h    10.42.0.236   k3d-boardy-lab9-server-0   <none>           <none>
+pod/boardy-mysql-backup-29958090-sqr7k   0/1     Error       0             6d1h    10.42.0.235   k3d-boardy-lab9-server-0   <none>           <none>
+pod/boardy-mysql-backup-29964210-kkfmg   0/1     Error       0             43h     10.42.0.161   k3d-boardy-lab9-server-0   <none>           <none>
+pod/boardy-mysql-backup-29964210-mk2j8   0/1     Error       0             43h     10.42.0.159   k3d-boardy-lab9-server-0   <none>           <none>
+pod/boardy-mysql-backup-29964210-vpfzr   0/1     Error       0             43h     10.42.0.160   k3d-boardy-lab9-server-0   <none>           <none>
+pod/boardy-mysql-backup-29966805-4fzm7   0/1     Completed   0             4m3s    10.42.0.60    k3d-boardy-lab9-server-0   <none>           <none>
+pod/boardy-mysql-restore-p5kb2           0/1     Completed   0             6d23h   10.42.0.141   k3d-boardy-lab9-server-0   <none>           <none>
+pod/boardy-outbox-migrate-82qwc          0/1     Completed   0             7d23h   10.42.1.102   k3d-boardy-lab9-agent-0    <none>           <none>
+pod/mysql-exporter-0-6dd6c6b74b-9xzfx    1/1     Running     0             6d23h   10.42.1.132   k3d-boardy-lab9-agent-0    <none>           <none>
+pod/mysql-exporter-1-784dddc984-r48r9    1/1     Running     0             6d23h   10.42.1.133   k3d-boardy-lab9-agent-0    <none>           <none>
+pod/mysql-exporter-2-6544969746-47zhg    1/1     Running     0             6d23h   10.42.0.130   k3d-boardy-lab9-server-0   <none>           <none>
+pod/nginx-5ffd6dccf6-6ks9v               1/1     Running     0             6d22h   10.42.1.154   k3d-boardy-lab9-agent-0    <none>           <none>
+pod/nginx-5ffd6dccf6-npdjb               1/1     Running     0             6d22h   10.42.0.147   k3d-boardy-lab9-server-0   <none>           <none>
+pod/outbox-relay-745fc59d74-mvxwd        1/1     Running     0             6d22h   10.42.1.159   k3d-boardy-lab9-agent-0    <none>           <none>
+pod/php-598b7f8cc9-7lzhf                 1/1     Running     0             6d22h   10.42.0.145   k3d-boardy-lab9-server-0   <none>           <none>
+pod/php-598b7f8cc9-kqdwq                 1/1     Running     0             106s    10.42.0.62    k3d-boardy-lab9-server-0   <none>           <none>
+pod/php-598b7f8cc9-ncjbr                 1/1     Running     0             106s    10.42.1.161   k3d-boardy-lab9-agent-0    <none>           <none>
+pod/php-598b7f8cc9-rt6gc                 1/1     Running     0             6d22h   10.42.1.152   k3d-boardy-lab9-agent-0    <none>           <none>
+pod/rabbitmq-57c7b987c5-fjcz6            1/1     Running     3             7d23h   10.42.1.116   k3d-boardy-lab9-agent-0    <none>           <none>
+pod/redis-5cfccc48c9-zd6zr               1/1     Running     2 (43h ago)   6d22h   10.42.1.151   k3d-boardy-lab9-agent-0    <none>           <none>

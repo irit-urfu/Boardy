@@ -1,0 +1,31 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: boardy-api-outbox-migrate
+  namespace: boardy
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 180
+  template:
+    metadata:
+      labels:
+        app: migrate
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: boardy-api:v1
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-c"]
+          args:
+            - |
+              from app.database import get_connection
+              from app.outbox import ensure_outbox_table
+              db = get_connection("boardy_api")
+              ensure_outbox_table(db)
+              db.close()
+          envFrom:
+            - configMapRef:
+                name: boardy-config
+            - secretRef:
+                name: boardy-auth

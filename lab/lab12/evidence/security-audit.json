@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-23T14:20:20.873649+00:00",
+  "composer_audit": "0 security vulnerability advisories found",
+  "python_pip_audit": "0 known vulnerabilities found",
+  "secret_scan": "0 results",
+  "secret_scan_scope": "first-party application and deployment files; vendor and SQL evidence excluded; KeywordDetector disabled to avoid variable-name false positives",
+  "php_unit": "3 passed (9 assertions)",
+  "python_unit": "3 passed",
+  "workflow_yaml": "valid; unit and audit jobs timeout 15 minutes"
+}

@@ -1,0 +1,108 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-replication
+  namespace: boardy
+data:
+  primary.cnf: |
+    [mysqld]
+    server-id=1
+    gtid_mode=ON
+    enforce_gtid_consistency=ON
+    log_bin=mysql-bin
+    binlog_format=ROW
+    binlog_expire_logs_seconds=604800
+  replica.cnf: |
+    [mysqld]
+    server-id=2
+    gtid_mode=ON
+    enforce_gtid_consistency=ON
+    relay_log=relay-bin
+    read_only=ON
+    super_read_only=ON
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-replica-data
+  namespace: boardy
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-replica
+  namespace: boardy
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: mysql-replica
+  template:
+    metadata:
+      labels:
+        app: mysql-replica
+    spec:
+      hostname: mysql-replica
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: boardy-config
+            - secretRef:
+                name: boardy-auth
+          ports:
+            - containerPort: 3306
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "mysqladmin ping -h 127.0.0.1 -uroot -p$MYSQL_ROOT_PASSWORD --silent"]
+            initialDelaySeconds: 5
+            periodSeconds: 3
+            timeoutSeconds: 2
+            failureThreshold: 40
+          livenessProbe:
+            exec:
+              command: ["sh", "-c", "mysqladmin ping -h 127.0.0.1 -uroot -p$MYSQL_ROOT_PASSWORD --silent"]
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/mysql
+            - name: replication
+              mountPath: /etc/mysql/conf.d/replica.cnf
+              subPath: replica.cnf
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: mysql-replica-data
+        - name: replication
+          configMap:
+            name: mysql-replication
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-replica
+  namespace: boardy
+spec:
+  selector:
+    app: mysql-replica
+  ports:
+    - port: 3306
+      targetPort: 3306

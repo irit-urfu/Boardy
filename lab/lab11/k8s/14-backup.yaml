@@ -1,0 +1,62 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: boardy-mysql-backups
+  namespace: boardy
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: boardy-mysql-backup
+  namespace: boardy
+spec:
+  schedule: "*/15 * * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 900
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: backup
+              image: mysql:8.0
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: ROOT_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: boardy-ha-auth
+                      key: rootPassword
+              command: ["/bin/bash", "-c"]
+              args:
+                - |
+                  set -euo pipefail
+                  name="boardy-$(date -u +%Y%m%dT%H%M%SZ)"
+                  mysqldump -h boardy-ha -P 6446 -uroot -p"$ROOT_PASSWORD" \
+                    --single-transaction --quick --set-gtid-purged=OFF \
+                    --column-statistics=0 --no-tablespaces \
+                    --databases boardy boardy_api > "/backups/$name.sql.tmp"
+                  mv "/backups/$name.sql.tmp" "/backups/$name.sql"
+                  ln -sfn "$name.sql" /backups/latest.sql
+                  find /backups -type f -name 'boardy-*.sql' -mtime +7 -delete
+                  ls -lh "/backups/$name.sql"
+                  printf 'boardy_mysql_last_successful_backup_timestamp_seconds %s\n' "$(date +%s)" | \
+                    curl -fsS --data-binary @- \
+                    http://boardy-pushgateway.monitoring.svc.cluster.local:9091/metrics/job/boardy_mysql_backup
+              volumeMounts:
+                - name: backups
+                  mountPath: /backups
+          volumes:
+            - name: backups
+              persistentVolumeClaim:
+                claimName: boardy-mysql-backups

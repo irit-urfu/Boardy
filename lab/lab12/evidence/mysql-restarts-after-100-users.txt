@@ -1,0 +1,6 @@
+NAME                                RESTARTS
+boardy-ha-0                         0,0
+boardy-ha-1                         0,0
+boardy-ha-2                         0,0
+boardy-ha-router-75449cc768-m6d2n   0
+boardy-ha-router-75449cc768-qb5wf   0

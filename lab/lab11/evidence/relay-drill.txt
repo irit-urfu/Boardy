@@ -1,0 +1,4 @@
+event_id=9e40d25c-e097-4b14-ba7c-29a5c2f6ba76
+status_while_down=NEW
+status_after_recovery=PUBLISHED
+processed_consumers=2

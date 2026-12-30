@@ -1,0 +1,80 @@
+{
+  "base": "http://127.0.0.1:18090",
+  "report": [
+    {
+      "name": "JWT",
+      "ok": true,
+      "detail": "два токена получены"
+    },
+    {
+      "name": "401",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "name": "422",
+      "ok": true,
+      "detail": "422"
+    },
+    {
+      "name": "CREATE",
+      "ok": true,
+      "detail": "201, id=362"
+    },
+    {
+      "name": "403",
+      "ok": true,
+      "detail": "PUT=403, DELETE=403"
+    },
+    {
+      "name": "CACHE miss→hit",
+      "ok": true,
+      "detail": "miss→hit"
+    },
+    {
+      "name": "UPDATE",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "CACHE fresh miss after UPDATE",
+      "ok": true,
+      "detail": "miss, body=E2E initial"
+    },
+    {
+      "name": "DELETE",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "CACHE fresh miss after DELETE",
+      "ok": true,
+      "detail": "miss, count=15, deleted_present=false"
+    },
+    {
+      "name": "WS create both",
+      "ok": true,
+      "detail": "оба клиента получили new_comment"
+    },
+    {
+      "name": "WS update both",
+      "ok": true,
+      "detail": "оба клиента получили update_comment"
+    },
+    {
+      "name": "WS delete both",
+      "ok": true,
+      "detail": "оба клиента получили delete_comment"
+    },
+    {
+      "name": "FEED CACHE miss→hit",
+      "ok": true,
+      "detail": "miss→hit; title=true"
+    },
+    {
+      "name": "FEED CACHE fresh miss after CREATE",
+      "ok": true,
+      "detail": "miss; title=true"
+    }
+  ]
+}

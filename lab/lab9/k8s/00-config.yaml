@@ -1,0 +1,79 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: boardy
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: boardy-config
+  namespace: boardy
+data:
+  APP_NAME: Boardy
+  APP_ENV: local
+  APP_DEBUG: "false"
+  APP_URL: http://localhost:18090
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: info
+  DB_CONNECTION: mysql
+  DB_HOST: boardy-ha
+  DB_PORT: "6446"
+  DB_READ_HOST: boardy-ha
+  DB_READ_PORT: "6447"
+  DB_DATABASE: boardy
+  DB_USERNAME: boardy
+  DB_NAME: boardy_api
+  DB_USER: boardy
+  MYSQL_DATABASE: boardy
+  MYSQL_USER: boardy
+  SESSION_DRIVER: database
+  SESSION_LIFETIME: "120"
+  QUEUE_CONNECTION: database
+  CACHE_STORE: redis
+  REDIS_CLIENT: predis
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  REDIS_PREFIX: ""
+  FEED_CACHE_ENABLED: "true"
+  COMMENTS_CACHE_ENABLED: "true"
+  COMMENT_JWT_PRIVATE_KEY: /keys/comments-private.pem
+  COMMENT_JWT_PUBLIC_KEY: /keys/comments-public.pem
+  FORWARDED_ALLOW_IPS: "*"
+  PYTHONUNBUFFERED: "1"
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: boardy
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-init
+  namespace: boardy
+data:
+  01-boardy-api.sql: |
+    CREATE DATABASE IF NOT EXISTS boardy_api
+      CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+    CREATE TABLE IF NOT EXISTS boardy_api.comments (
+      id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+      ad_id BIGINT UNSIGNED NOT NULL,
+      author_id BIGINT UNSIGNED NOT NULL,
+      author_name VARCHAR(255) NOT NULL,
+      body TEXT NOT NULL,
+      created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      edited_at TIMESTAMP NULL,
+      INDEX comments_ad_id_id_index (ad_id, id),
+      INDEX comments_author_id_index (author_id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    CREATE TABLE IF NOT EXISTS boardy_api.outbox_events (
+      id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+      event_id VARCHAR(64) NOT NULL UNIQUE,
+      event_type VARCHAR(64) NOT NULL,
+      payload JSON NOT NULL,
+      status VARCHAR(16) NOT NULL DEFAULT 'NEW',
+      attempts INT NOT NULL DEFAULT 0,
+      created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+      published_at TIMESTAMP NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    GRANT ALL PRIVILEGES ON boardy_api.* TO 'boardy'@'%';
+    FLUSH PRIVILEGES;

@@ -1,0 +1,71 @@
+{
+  "events_expected": 15,
+  "events_received_by_both": 15,
+  "lost": 0,
+  "max_latency_ms": 734,
+  "p95_latency_ms": 734,
+  "target_2000ms": true,
+  "limit_5000ms": true,
+  "measurements": [
+    {
+      "type": "CREATE",
+      "latency_ms": 438
+    },
+    {
+      "type": "UPDATE",
+      "latency_ms": 720
+    },
+    {
+      "type": "DELETE",
+      "latency_ms": 734
+    },
+    {
+      "type": "CREATE",
+      "latency_ms": 721
+    },
+    {
+      "type": "UPDATE",
+      "latency_ms": 712
+    },
+    {
+      "type": "DELETE",
+      "latency_ms": 689
+    },
+    {
+      "type": "CREATE",
+      "latency_ms": 724
+    },
+    {
+      "type": "UPDATE",
+      "latency_ms": 716
+    },
+    {
+      "type": "DELETE",
+      "latency_ms": 712
+    },
+    {
+      "type": "CREATE",
+      "latency_ms": 725
+    },
+    {
+      "type": "UPDATE",
+      "latency_ms": 692
+    },
+    {
+      "type": "DELETE",
+      "latency_ms": 691
+    },
+    {
+      "type": "CREATE",
+      "latency_ms": 733
+    },
+    {
+      "type": "UPDATE",
+      "latency_ms": 695
+    },
+    {
+      "type": "DELETE",
+      "latency_ms": 673
+    }
+  ]
+}

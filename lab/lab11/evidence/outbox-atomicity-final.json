@@ -1,0 +1,11 @@
+{
+  "ad_failure_status": 500,
+  "ad_rows_after_failure": 0,
+  "ad_success_status": 302,
+  "ad_rows_after_success": 1,
+  "comment_failure_status": 500,
+  "comment_rows_after_failure": 0,
+  "comment_success_status": 201,
+  "comment_rows_after_success": 1,
+  "passed": true
+}
